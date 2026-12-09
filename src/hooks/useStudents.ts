@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from "sonner";
+import { useToast } from '@/hooks/use-toast';
 import { getUserOrganizationId } from '@/utils/organizationHelper';
 
 export interface Student {
@@ -126,7 +126,10 @@ export const useCreateStudent = () => {
       // Invalidate both students and classes queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['classes'] });
-      toast.success("Student created successfully");
+      toast({
+        title: "Success",
+        description: "Student created successfully",
+      });
     },
     onError: (error: any) => {
       console.error('Error creating student:', error);
@@ -136,8 +139,10 @@ export const useCreateStudent = () => {
       } else if (message.includes('Seat Limit Reached')) {
         message = 'Seat limit reached for your current plan. Please top up your seats in Settings → Billing to register more students.';
       }
-      toast.error("Subscription Required", {
+      toast({
+        title: "Subscription Required",
         description: message,
+        variant: "destructive",
       });
     },
   });
