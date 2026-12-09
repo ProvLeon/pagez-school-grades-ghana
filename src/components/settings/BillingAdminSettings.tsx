@@ -94,7 +94,7 @@ const STATUS_CONFIG: Record<SubscriptionStatus, StatusCfg> = {
       'Your school has full access to all features. Your declared seat quota is enforced and write actions are fully enabled.',
   },
   trial_expired: {
-    label: 'Trial Expired',
+    label: '',
     textColor: 'text-red-600',
     bgColor: 'bg-red-50',
     borderColor: 'border-red-200',
@@ -104,7 +104,7 @@ const STATUS_CONFIG: Record<SubscriptionStatus, StatusCfg> = {
     Icon: AlertTriangle,
     headline: 'Free Trial Expired',
     description:
-      'Your 14-day free trial has expired. Your school data is safe and preserved. Please subscribe below to restore full access and unlock your student registration quota.',
+      'Your 14-day trial has ended. Your school data is safe and preserved. You can only view and download existint data. Please subscribe now to restore full access and unlock your student registration quota.',
   },
   grace: {
     label: 'Grace Period',
