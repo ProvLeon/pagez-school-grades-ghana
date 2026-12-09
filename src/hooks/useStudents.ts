@@ -163,16 +163,11 @@ export const useUpdateStudent = () => {
       // Invalidate both students and classes queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['classes'] });
-      toast({
-        title: "Success",
-        description: "Student updated successfully",
-      });
+      toast.success("Student updated successfully");
     },
     onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: "Failed to update student: " + error.message,
-        variant: "destructive",
+      toast.error("Failed to update student", {
+        description: error.message,
       });
     },
   });
@@ -180,7 +175,6 @@ export const useUpdateStudent = () => {
 
 export const useDeleteStudent = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (id: string) => {
@@ -195,16 +189,11 @@ export const useDeleteStudent = () => {
       // Invalidate both students and classes queries for real-time updates
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['classes'] });
-      toast({
-        title: "Success",
-        description: "Student deleted successfully",
-      });
+      toast.success("Student deleted successfully");
     },
     onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: "Failed to delete student: " + error.message,
-        variant: "destructive",
+      toast.error("Failed to delete student", {
+        description: error.message,
       });
     },
   });
