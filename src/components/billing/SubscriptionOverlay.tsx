@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useBilling } from '@/hooks/useBilling';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Lock, CreditCard } from 'lucide-react';
+import { Lock, CreditCard, X } from 'lucide-react';
 
 export const SubscriptionOverlay = () => {
   const { billing, initiatePayment, loading, isBillingEnabled } = useBilling();
+  const [dismissed, setDismissed] = useState(false);
 
-  if (loading || !billing || !isBillingEnabled) return null;
+  if (loading || !billing || !isBillingEnabled || dismissed) return null;
 
   const { subscription_status, declared_seat_count } = billing;
 
@@ -22,6 +23,15 @@ export const SubscriptionOverlay = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-md">
       <Card className="w-full max-w-md shadow-2xl glass-panel relative overflow-hidden border-border/50">
+
+        {/* Close Button */}
+        <button
+          onClick={() => setDismissed(true)}
+          className="absolute top-3 right-3 p-1.5 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors z-20"
+          title="Close"
+        >
+          <X className="w-4 h-4" />
+        </button>
 
         {/* Aesthetic background glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-primary/10 rounded-full blur-[60px] pointer-events-none" />
@@ -51,7 +61,7 @@ export const SubscriptionOverlay = () => {
             </div>
             <div className="border-t border-border/40 pt-3 mt-3 flex justify-between items-center">
               <span className="font-semibold text-foreground">Total Annual Fee</span>
-              <span className="font-bold text-xl text-primary bg-primary/10 px-3 py-1 rounded-md">
+              <span className="font-bold text-xl text-primary  px-3 py-1 rounded-md">
                 GHS {amountToPay.toFixed(2)}
               </span>
             </div>
