@@ -133,9 +133,15 @@ export const useCreateStudent = () => {
     },
     onError: (error: any) => {
       console.error('Error creating student:', error);
+      let message = error.message || 'Unknown error';
+      if (message.includes('trial_expired') || message.includes('grace') || message.includes('locked') || message.includes('Account is in')) {
+        message = 'Your free trial has ended. Please complete your subscription in Settings → Billing to add more students.';
+      } else if (message.includes('Seat Limit Reached')) {
+        message = 'Seat limit reached for your current plan. Please top up your seats in Settings → Billing to register more students.';
+      }
       toast({
-        title: "Error",
-        description: "Failed to create student: " + (error.message || 'Unknown error'),
+        title: "Subscription Required",
+        description: message,
         variant: "destructive",
       });
     },
