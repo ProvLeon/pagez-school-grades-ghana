@@ -124,9 +124,10 @@ export const EditStudentDialog = ({
           toast({ title: "Student updated successfully" });
           onOpenChange(false);
         },
-        onError: () => {
+        onError: (err: any) => {
           toast({
             title: "Failed to update student",
+            description: err?.message || "Unknown error occurred",
             variant: "destructive",
           });
         },
