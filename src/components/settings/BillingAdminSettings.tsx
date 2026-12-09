@@ -224,14 +224,14 @@ export const BillingAdminSettings: React.FC = () => {
     if (billing && seatInput === '') {
       const { subscription_status: status, declared_seat_count: declared } = billing;
       let seed: number;
-      if (status === 'trial') {
-        // No committed seats yet — seed from enrolled count or economic minimum, whichever is higher
+      if (status === 'trial' || status === 'trial_expired') {
+        // No paid subscription yet — seed from enrolled count or economic minimum, whichever is higher
         seed = Math.max(studentCount, MIN_ECONOMIC_SEATS);
       } else if (status === 'active') {
         // Top-up mode: input is the ADDITIONAL seats to buy — seed at 1
         seed = 1;
       } else {
-        // trial_expired / grace / locked — renewal: declared takes priority, studentCount as safety net
+        // grace / locked — renewal: declared takes priority, studentCount as safety net
         seed = Math.max(declared, studentCount);
       }
       setSeatInput(seed);
@@ -928,7 +928,7 @@ export const BillingAdminSettings: React.FC = () => {
                     className={cn(
                       'w-full h-11 font-semibold text-sm rounded-xl gap-2 transition-colors',
                       isExpiredOrLocked
-                        ? 'bg-red-500 hover:bg-red-600 text-white'
+                        ? 'bg-blue-600 hover:bg-blue-700 text-white'
                         : isActiveSubscription
                           ? 'bg-neutral-800 hover:bg-neutral-900 text-white'
                           : 'bg-blue-600 hover:bg-blue-700 text-white'
