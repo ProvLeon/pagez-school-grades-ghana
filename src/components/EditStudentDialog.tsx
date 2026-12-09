@@ -115,6 +115,15 @@ export const EditStudentDialog = ({
         formData.gender === ""
           ? undefined
           : (formData.gender as "male" | "female"),
+      date_of_birth:
+        formData.date_of_birth === ""
+          ? null
+          : formData.date_of_birth,
+      email: formData.email === "" ? null : formData.email,
+      address: formData.address === "" ? null : formData.address,
+      guardian_name: formData.guardian_name === "" ? null : formData.guardian_name,
+      guardian_phone: formData.guardian_phone === "" ? null : formData.guardian_phone,
+      guardian_email: formData.guardian_email === "" ? null : formData.guardian_email,
     };
 
     updateStudent.mutate(
