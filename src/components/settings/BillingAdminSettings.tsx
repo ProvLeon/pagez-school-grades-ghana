@@ -484,6 +484,13 @@ export const BillingAdminSettings: React.FC = () => {
               </>
             )}
 
+            {subscription_status === 'trial_expired' && (
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-100 text-red-700">
+                <AlertTriangle className="w-3.5 h-3.5" />
+                Trial ended
+              </div>
+            )}
+
             {subscription_status === 'active' && current_subscription_ends_at && (
               <>
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-700">
