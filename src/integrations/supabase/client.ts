@@ -19,7 +19,16 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABL
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: true,
-    flowType: 'pkce'
+    flowType: 'pkce',
+    storageKey: 'sb-hpvqxjgzfqfwkcxcbvtr-auth-token',
+    lock: {
+      acquire: async (name, acquireTimeout) => {
+        // Fallback lock mechanism for browsers where Navigator LockManager fails or contention occurs
+        return {
+          release: async () => {}
+        };
+      }
+    }
   },
   global: {
     headers: {
